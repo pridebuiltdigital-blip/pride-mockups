@@ -6,118 +6,141 @@
 <title>Pride Built Digital — Websites That Win Customers</title>
 <meta name="description" content="Premium websites and AI tools for Hudson Valley businesses. Founding websites $499 for the first 3 clients.">
 <style>
+/* Pride design system: tokens -> components -> motion. Glass is nav-only. */
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--gold:#d4af37;--gold2:#f5d76e;--ink:#070604;--panel:#14110a;--cream:#f7f0dd;--muted:#c9bfa5}
+:root{--gold:#d4af37;--gold2:#f5d76e;--ink:#070604;--cream:#f7f0dd;--muted:#c9bfa5;--line:rgba(212,175,55,.3);--r:24px}
 html{scroll-behavior:smooth}
-body{font-family:Georgia,'Times New Roman',serif;background:var(--ink);color:var(--cream);line-height:1.6;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1180px;margin:auto;padding:0 24px}
-nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(7,6,4,.82);border-bottom:1px solid rgba(212,175,55,.25)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px}
-.logo{font-size:22px;letter-spacing:.14em;text-transform:uppercase;font-weight:bold}
-.logo span,.gold{background:linear-gradient(100deg,#8a6d1f,var(--gold2),#fff2b0,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-.btn{display:inline-block;padding:15px 30px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,#9a7b24);color:#171205;font-family:Arial,sans-serif;font-weight:800;letter-spacing:.03em;box-shadow:0 12px 35px rgba(212,175,55,.35);transition:.3s}
-.btn:hover{transform:translateY(-3px);box-shadow:0 18px 45px rgba(212,175,55,.5)}
-.btn.ghost{background:transparent;color:var(--gold2);border:1px solid rgba(212,175,55,.6);box-shadow:none}
-.hero{position:relative;text-align:center;padding:110px 24px 90px;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(212,175,55,.28),transparent 65%),radial-gradient(ellipse 50% 40% at 85% 80%,rgba(212,175,55,.12),transparent),linear-gradient(180deg,#171207,#070604)}
-.crest{font-size:74px;filter:drop-shadow(0 0 28px rgba(212,175,55,.55));animation:float 4s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+body{font-family:Georgia,serif;background:var(--ink);color:var(--cream);line-height:1.6;overflow-x:hidden}
+body:before{content:'';position:fixed;inset:-20%;z-index:-1;background:radial-gradient(circle at 18% 12%,rgba(212,175,55,.30),transparent 34%),radial-gradient(circle at 85% 22%,rgba(146,64,14,.28),transparent 36%),radial-gradient(circle at 55% 88%,rgba(212,175,55,.16),transparent 40%),radial-gradient(circle at 8% 82%,rgba(80,55,8,.35),transparent 38%),#070604;animation:mesh 16s ease-in-out infinite alternate}
+@keyframes mesh{from{transform:translate(-2%,-1%) scale(1)}to{transform:translate(2%,2%) scale(1.08)}}
+a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px);background:rgba(10,8,4,.55);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:15px;padding-bottom:15px}
+.logo{font-size:21px;letter-spacing:.14em;text-transform:uppercase;font-weight:bold}
+.gold{background:linear-gradient(100deg,#8a6d1f,var(--gold2),#fff6c4,var(--gold));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+.btn{display:inline-block;padding:15px 30px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,#9a7b24);color:#171205;font-family:Arial,sans-serif;font-weight:800;box-shadow:0 12px 35px rgba(212,175,55,.32);transition:.3s cubic-bezier(.2,.9,.3,1.4)}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 0 1px var(--gold2),0 18px 50px rgba(212,175,55,.55)}
+.btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--line);box-shadow:none}
+.hero{text-align:center;padding:104px 24px 88px}
+.crest{font-size:76px;filter:drop-shadow(0 0 30px rgba(212,175,55,.6));animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(-2deg)}}
 .eyebrow{font-family:Arial,sans-serif;letter-spacing:.35em;text-transform:uppercase;color:var(--gold2);font-size:13px;margin:18px 0}
-h1{font-size:clamp(52px,9vw,118px);line-height:.98;letter-spacing:-.02em;max-width:1000px;margin:auto;animation:rise 1s ease both}
-@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
-.hero p.lead{font-size:clamp(19px,2.6vw,26px);color:var(--muted);max-width:760px;margin:30px auto 38px;animation:rise 1s .2s ease both}
-.hero .cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;animation:rise 1s .4s ease both}
-.trust{border-top:1px solid rgba(212,175,55,.3);border-bottom:1px solid rgba(212,175,55,.3);background:linear-gradient(90deg,#100d06,#1d170b,#100d06)}
-.trust .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;padding-top:22px;padding-bottom:22px;text-align:center;font-family:Arial,sans-serif;font-size:15px}
+h1{font-size:clamp(52px,9.5vw,122px);line-height:.97;letter-spacing:-.025em;max-width:1040px;margin:auto}
+.cycle{display:inline-block;min-width:4.2ch;perspective:600px}
+.cycle span{display:inline-block;animation:flip .65s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes flip{from{opacity:0;transform:rotateX(90deg) translateY(30px)}to{opacity:1;transform:none}}
+.lead{font-size:clamp(19px,2.6vw,26px);color:var(--muted);max-width:760px;margin:30px auto 38px}
+.cta{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.trust{border-block:1px solid var(--line);background:rgba(12,10,5,.88)}
+.trust .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));padding-top:22px;padding-bottom:22px;text-align:center;font-family:Arial,sans-serif;font-size:15px}
 .trust b{color:var(--gold2);display:block;font-size:17px}
-section{padding:96px 0}
-h2{font-size:clamp(38px,6vw,64px);line-height:1.05;text-align:center;margin-bottom:16px}
-.sub{text-align:center;color:var(--muted);font-size:19px;max-width:700px;margin:0 auto 54px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
-.card{background:linear-gradient(160deg,#1c170d,#0e0c07);border:1px solid rgba(212,175,55,.28);border-radius:22px;padding:34px 28px;transition:.35s;position:relative;overflow:hidden}
-.card:before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(245,215,110,.14),transparent 65%);transform:translateX(-120%);transition:.7s}
-.card:hover{transform:translateY(-8px);border-color:var(--gold);box-shadow:0 24px 50px rgba(0,0,0,.55)}
-.card:hover:before{transform:translateX(120%)}
-.icon{font-size:42px;margin-bottom:16px}
-.card h3{font-size:27px;margin-bottom:10px}
-.card p{color:var(--muted)}
-.price{font-size:44px;font-weight:bold;margin:18px 0 4px}
-.tag{display:inline-block;font-family:Arial,sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#171205;background:var(--gold2);padding:5px 12px;border-radius:999px;font-weight:800;margin-bottom:14px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;counter-reset:step}
-.step{text-align:center;padding:36px 26px;border-radius:22px;background:#100d07;border:1px solid rgba(212,175,55,.22)}
+section{padding:96px 0}h2{font-size:clamp(38px,6vw,66px);line-height:1.04;text-align:center;margin-bottom:16px}
+.sub{text-align:center;color:var(--muted);font-size:19px;max-width:700px;margin:0 auto 52px}
+.reveal{opacity:0;transform:translateY(42px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(190px,auto);gap:18px}
+.card{background:linear-gradient(160deg,#1e190d,#0d0b06);border:1px solid var(--line);border-radius:var(--r);padding:32px 28px;position:relative;overflow:hidden;transition:.35s}
+.card:before{content:'';position:absolute;inset:0;background:radial-gradient(420px circle at var(--x,50%) var(--y,50%),rgba(245,215,110,.20),transparent 45%);opacity:0;transition:.35s;pointer-events:none}
+.card:hover{transform:translateY(-7px);border-color:var(--gold);box-shadow:0 0 34px rgba(212,175,55,.35),0 26px 54px rgba(0,0,0,.6)}
+.card:hover:before{opacity:1}
+.b-web{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(150deg,#2a2110,#100d06 65%)}
+.b-agent{grid-column:span 2}.b-revival,.b-video{grid-column:span 1}
+.icon{font-size:44px;margin-bottom:14px}.b-web .icon{font-size:72px}
+.card h3{font-size:28px;margin-bottom:9px}.b-web h3{font-size:44px}
+.card p{color:var(--muted)}.price{font-size:42px;font-weight:bold;margin:16px 0 2px}.b-web .price{font-size:64px}
+.tag{display:inline-block;width:max-content;font-family:Arial,sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#171205;background:var(--gold2);padding:5px 12px;border-radius:999px;font-weight:800;margin-bottom:14px}
+.steps,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.step,.plan{text-align:center;padding:36px 26px;border-radius:var(--r);background:#100d07;border:1px solid var(--line);transition:.35s}
+.step:hover,.plan:hover{transform:translateY(-7px);box-shadow:0 0 34px rgba(212,175,55,.32)}
 .num{width:64px;height:64px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:bold;color:#171205;background:radial-gradient(circle at 30% 30%,#fff2b0,var(--gold))}
-.step p{color:var(--muted)}
-.pricing{background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(212,175,55,.16),transparent),#0b0905}
-.plan{text-align:center}
-.plan ul{list-style:none;color:var(--muted);margin:20px 0 28px}
-.plan li{padding:7px 0;border-bottom:1px solid rgba(212,175,55,.14)}
-.featured{border:2px solid var(--gold);transform:scale(1.03)}
-details{max-width:820px;margin:14px auto;background:#12100a;border:1px solid rgba(212,175,55,.25);border-radius:16px;padding:20px 24px}
-summary{cursor:pointer;font-size:20px;font-weight:bold}
-details p{color:var(--muted);margin-top:10px}
-.final{text-align:center;padding:110px 24px;background:radial-gradient(ellipse 70% 60% at 50% 100%,rgba(212,175,55,.3),transparent 70%),linear-gradient(180deg,#070604,#1a1408)}
-.final h2{font-size:clamp(44px,8vw,88px)}
-footer{text-align:center;padding:34px 24px 110px;color:var(--muted);font-family:Arial,sans-serif;font-size:14px}
+.step p,.plan li{color:var(--muted)}.plan ul{list-style:none;margin:18px 0 26px}.plan li{padding:7px;border-bottom:1px solid rgba(212,175,55,.14)}
+.featured{border:2px solid var(--gold)}
+details{max-width:820px;margin:14px auto;background:#12100a;border:1px solid var(--line);border-radius:16px;padding:20px 24px;transition:.3s}
+details:hover{border-color:var(--gold);box-shadow:0 0 24px rgba(212,175,55,.22)}
+summary{cursor:pointer;font-size:20px;font-weight:bold}details p{color:var(--muted);margin-top:10px}
+.final{text-align:center;padding:110px 24px}.final h2{font-size:clamp(44px,8vw,90px)}
+footer{text-align:center;padding:32px 24px 120px;color:var(--muted);font-family:Arial,sans-serif;font-size:14px}
 .sticky{display:none}
-@media(max-width:760px){.sticky{display:block;position:fixed;left:14px;right:14px;bottom:14px;z-index:30;text-align:center;padding:17px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#171205;font-family:Arial,sans-serif;font-weight:900;box-shadow:0 16px 40px rgba(0,0,0,.6)}nav .btn{display:none}.hero{padding-top:72px}section{padding:68px 0}.featured{transform:none}}
+.chatBtn{position:fixed;right:22px;bottom:22px;z-index:60;border:0;cursor:pointer;padding:16px 22px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#171205;font-family:Arial,sans-serif;font-weight:900;box-shadow:0 16px 42px rgba(0,0,0,.6);transition:.3s}
+.chatBtn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 0 30px rgba(212,175,55,.65)}
+.chat{position:fixed;right:22px;bottom:88px;z-index:60;width:min(380px,calc(100vw - 32px));background:#14110a;border:1px solid var(--gold);border-radius:22px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.7);display:none;font-family:Arial,sans-serif}
+.chat.open{display:block;animation:pop .35s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.96)}}
+.chatHead{background:linear-gradient(135deg,#2a2110,#171205);padding:16px 18px;font-weight:800}.chatHead small{display:block;color:var(--muted);font-weight:normal}
+.msgs{height:300px;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:11px 14px;border-radius:16px;background:#241d10;line-height:1.45;font-size:15px}
+.msg.me{align-self:flex-end;background:var(--gold);color:#171205;font-weight:700}
+.msg a{color:var(--gold2);font-weight:800;text-decoration:underline}
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 12px}.chip{cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--gold2);border-radius:999px;padding:7px 12px}
+.chatForm{display:flex;border-top:1px solid var(--line)}.chatForm input{flex:1;background:#0d0b06;color:var(--cream);border:0;padding:15px;font-size:15px;outline:none}.chatForm button{border:0;background:var(--gold);color:#171205;font-weight:900;padding:0 20px;cursor:pointer}
+@media(max-width:820px){.bento{grid-template-columns:1fr 1fr}.b-web{grid-column:span 2}.b-agent,.b-revival,.b-video{grid-column:span 1}}
+@media(max-width:760px){.sticky{display:block;position:fixed;left:14px;right:96px;bottom:14px;z-index:50;text-align:center;padding:16px 8px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#171205;font-family:Arial,sans-serif;font-weight:900;font-size:14px;box-shadow:0 16px 40px rgba(0,0,0,.6)}.chatBtn{right:14px;bottom:14px;padding:15px 17px}.chat{right:16px;bottom:82px}nav .btn{display:none}.hero{padding-top:70px}section{padding:68px 0}}
+@media(max-width:520px){.bento{grid-template-columns:1fr}.b-web,.b-agent,.b-revival,.b-video{grid-column:span 1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><div class="logo">🦁 Pride <span>Built</span> Digital</div><a class="btn" href="mailto:pridebuiltdigital@gmail.com?subject=My%20Pride%20Built%20website">Start by Email</a></div></nav>
-<header class="hero">
-<div class="crest">🦁</div>
-<div class="eyebrow">Pride Built Digital · Hudson Valley</div>
-<h1>Your next customer is searching. <span class="gold">Be the business they find.</span></h1>
+<nav><div class="wrap"><div class="logo">🦁 Pride <span class="gold">Built</span> Digital</div><a class="btn" href="mailto:pridebuiltdigital@gmail.com?subject=My%20Pride%20Built%20website">Start by Email</a></div></nav>
+<header class="hero"><div class="crest">🦁</div><div class="eyebrow">Pride Built Digital · Hudson Valley</div>
+<h1>Your next customer is searching. Be the business they <span class="cycle gold"><span id="word">find.</span></span></h1>
 <p class="lead">A premium website and AI tools that turn searches into calls, bookings, and jobs — built for local businesses that take pride in their work.</p>
-<div class="cta"><a class="btn" href="mailto:pridebuiltdigital@gmail.com?subject=Founding%20website%20%24499">Claim Founding $499 Website</a><a class="btn ghost" href="#services">See Services</a></div>
-</header>
-<div class="trust"><div class="wrap">
-<div><b>📍 Hudson Valley</b>Built for local businesses</div>
-<div><b>✉️ Email-Only, Simple</b>No sales calls, no pressure</div>
-<div><b>👑 Founding $499</b>First 3 clients only</div>
-<div><b>🔑 You Own Your Site</b>Your business, your asset</div>
-</div></div>
-<section id="services"><div class="wrap">
-<h2>Built to <span class="gold">win work</span></h2>
-<p class="sub">Everything a local business needs to look established, respond fast, and get chosen.</p>
-<div class="grid">
-<article class="card"><div class="icon">🌐</div><span class="tag">Founding $499 · First 3</span><h3>Websites</h3><p>A fast, premium, mobile-first website that makes your business look like the obvious choice.</p><div class="price gold">$750</div><p>Regular price · $499 founding</p></article>
-<article class="card"><div class="icon">🤖</div><h3>AI Agent</h3><p>An AI assistant that answers customer questions and helps capture leads while you are on the job.</p><div class="price gold">$299</div><p>Setup</p></article>
-<article class="card"><div class="icon">♻️</div><h3>Estimate Revival</h3><p>We help revive old estimates and quiet leads with follow-up designed to restart the conversation.</p><div class="price gold">Pay on Results</div><p>You pay when it works</p></article>
-<article class="card"><div class="icon">🎬</div><h3>AI Video</h3><p>Scroll-stopping AI video content that shows off your work and keeps your business top of mind.</p><div class="price gold">Ask Us</div><p>Priced by project</p></article>
+<div class="cta"><a class="btn" href="mailto:pridebuiltdigital@gmail.com?subject=Founding%20website%20%24499">Claim Founding $499 Website</a><a class="btn ghost" href="#services">See Services</a></div></header>
+<div class="trust reveal"><div class="wrap"><div><b>📍 Hudson Valley</b>Built for local businesses</div><div><b>✉️ Email-Only, Simple</b>No sales calls, no pressure</div><div><b>👑 Founding $499</b>First 3 clients only</div><div><b>🔑 You Own Your Site</b>Your business, your asset</div></div></div>
+<section id="services"><div class="wrap reveal"><h2>Built to <span class="gold">win work</span></h2><p class="sub">Everything a local business needs to look established, respond fast, and get chosen.</p>
+<div class="bento">
+<article class="card b-web"><div class="icon">🌐</div><span class="tag">Founding $499 · First 3</span><h3>Websites</h3><p>A fast, premium, mobile-first website that makes your business look like the obvious choice — huge typography, trust up front, one clear way to contact you.</p><div class="price gold">$750</div><p>Regular price · $499 founding</p></article>
+<article class="card b-agent"><div class="icon">🤖</div><h3>AI Agent</h3><p>Answers customer questions and helps capture leads while you are on the job. Try the demo chat on this page.</p><div class="price gold">$299</div><p>Setup</p></article>
+<article class="card b-revival"><div class="icon">♻️</div><h3>Estimate Revival</h3><p>Revive old estimates and quiet leads.</p><div class="price gold" style="font-size:30px">Pay on Results</div></article>
+<article class="card b-video"><div class="icon">🎬</div><h3>AI Video</h3><p>Scroll-stopping video that shows off your work.</p><div class="price gold" style="font-size:30px">Ask Us</div></article>
 </div></div></section>
-<section><div class="wrap">
-<h2>How it <span class="gold">works</span></h2>
-<p class="sub">Simple, email-only, and built around your schedule.</p>
-<div class="steps">
+<section><div class="wrap reveal"><h2>How it <span class="gold">works</span></h2><p class="sub">Simple, email-only, and built around your schedule.</p><div class="steps">
 <div class="step"><div class="num">1</div><h3>Email us</h3><p>Tell us about your business and what you want customers to do — call, book, or request an estimate.</p></div>
 <div class="step"><div class="num">2</div><h3>We build it</h3><p>We design your premium site and tools, then send it to you to review by email.</p></div>
-<div class="step"><div class="num">3</div><h3>You own it</h3><p>Approve it, launch it, and own your site outright. No hostage hosting, no mystery fees.</p></div>
-</div></div></section>
-<section class="pricing"><div class="wrap">
-<h2>Transparent <span class="gold">pricing</span></h2>
-<p class="sub">No quotes games. No surprise invoices. The price you see is the price you plan around.</p>
-<div class="grid">
+<div class="step"><div class="num">3</div><h3>You own it</h3><p>Approve it, launch it, and own your site outright. No hostage hosting, no mystery fees.</p></div></div></div></section>
+<section><div class="wrap reveal"><h2>Transparent <span class="gold">pricing</span></h2><p class="sub">No quote games. No surprise invoices. The price you see is the price you plan around.</p><div class="grid">
 <article class="card plan featured"><span class="tag">First 3 Clients</span><h3>Founding Website</h3><div class="price gold">$499</div><ul><li>Premium custom website</li><li>Mobile-first design</li><li>Click-to-call &amp; email</li><li>You own your site</li></ul><a class="btn" href="mailto:pridebuiltdigital@gmail.com?subject=Founding%20website%20%24499">Claim $499 Founding</a></article>
 <article class="card plan"><h3>Website</h3><div class="price gold">$750</div><ul><li>Premium custom website</li><li>Services &amp; trust sections</li><li>Fast, responsive build</li><li>You own your site</li></ul><a class="btn ghost" href="mailto:pridebuiltdigital@gmail.com?subject=Website%20%24750">Start My Website</a></article>
-<article class="card plan"><h3>AI Agent</h3><div class="price gold">$299</div><ul><li>Answers common questions</li><li>Helps capture leads</li><li>Works while you work</li><li>Simple email setup</li></ul><a class="btn ghost" href="mailto:pridebuiltdigital@gmail.com?subject=AI%20Agent%20%24299">Add AI Agent</a></article>
-</div></div></section>
-<section><div class="wrap">
-<h2>Questions, <span class="gold">answered</span></h2>
-<p class="sub">Straight answers before you spend a dollar.</p>
+<article class="card plan"><h3>AI Agent</h3><div class="price gold">$299</div><ul><li>Answers common questions</li><li>Helps capture leads</li><li>Works while you work</li><li>Simple email setup</li></ul><a class="btn ghost" href="mailto:pridebuiltdigital@gmail.com?subject=AI%20Agent%20%24299">Add AI Agent</a></article></div></div></section>
+<section><div class="wrap reveal"><h2>Questions, <span class="gold">answered</span></h2><p class="sub">Straight answers before you spend a dollar.</p>
 <details><summary>Do I really own my website?</summary><p>Yes. Your site is your business asset — not something held hostage behind a monthly builder subscription.</p></details>
 <details><summary>Why is the founding website $499?</summary><p>The first 3 founding clients get $499 instead of the regular $750 as we build our local portfolio. After those spots, regular pricing applies.</p></details>
 <details><summary>Do we need to get on a sales call?</summary><p>No. We work email-only, so everything is in writing, on your schedule, with no pressure.</p></details>
 <details><summary>What does Estimate Revival cost?</summary><p>It is pay-on-results: the goal is revived estimates and restarted conversations, and you pay when it works. Email us for details.</p></details>
-<details><summary>Who is this for?</summary><p>Hudson Valley local businesses that do great work and want a website and AI tools that finally look as good as the work itself.</p></details>
-</div></section>
-<header class="final">
-<div class="crest">🦁</div>
-<h2>Take pride in how<br><span class="gold">customers find you.</span></h2>
-<p class="lead" style="color:var(--muted);font-size:21px;margin:26px auto 36px;max-width:640px">Founding websites are $499 for the first 3 clients. One email starts it.</p>
-<a class="btn" href="mailto:pridebuiltdigital@gmail.com?subject=Founding%20website%20%24499">Email pridebuiltdigital@gmail.com</a>
-</header>
+<details><summary>Who is this for?</summary><p>Hudson Valley local businesses that do great work and want a website and AI tools that finally look as good as the work itself.</p></details></div></section>
+<header class="final reveal"><div class="crest">🦁</div><h2>Take pride in how<br><span class="gold">customers find you.</span></h2><p class="lead">Founding websites are $499 for the first 3 clients. One email starts it.</p><a class="btn" href="mailto:pridebuiltdigital@gmail.com?subject=Founding%20website%20%24499">Email pridebuiltdigital@gmail.com</a></header>
 <footer>© Pride Built Digital · Hudson Valley · <a href="mailto:pridebuiltdigital@gmail.com" style="color:var(--gold2)">pridebuiltdigital@gmail.com</a></footer>
-<a class="sticky" href="mailto:pridebuiltdigital@gmail.com?subject=Founding%20website%20%24499">✉️ Claim Founding $499 Website</a>
+<a class="sticky" href="mailto:pridebuiltdigital@gmail.com?subject=Founding%20website%20%24499">✉️ Claim $499 Founding</a>
+<button class="chatBtn" id="chatBtn" aria-expanded="false">💬 Demo AI</button>
+<div class="chat" id="chat" role="dialog" aria-label="Pride Built Digital demo chat">
+<div class="chatHead">🦁 Pride Demo Assistant<small>Demo AI — answers use verified Pride Built Digital facts only.</small></div>
+<div class="msgs" id="msgs"></div>
+<div class="chips"><button class="chip" data-q="What does a website cost?">Website price</button><button class="chip" data-q="Tell me about the AI agent">AI Agent</button><button class="chip" data-q="How do I start?">How to start</button></div>
+<form class="chatForm" id="chatForm"><input id="chatInput" placeholder="Ask about pricing or services…" autocomplete="off"><button>Send</button></form></div>
+<script>
+const words=['find.','call.','book.','choose.'];let wi=0;const word=document.getElementById('word');
+setInterval(()=>{wi=(wi+1)%words.length;word.style.animation='none';void word.offsetWidth;word.textContent=words[wi];word.style.animation=''},2200);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',((e.clientX-r.left)/r.width*100)+'%');c.style.setProperty('--y',((e.clientY-r.top)/r.height*100)+'%')}));
+const chat=document.getElementById('chat'),btn=document.getElementById('chatBtn'),msgs=document.getElementById('msgs');
+const emailCTA=' <a href="mailto:pridebuiltdigital@gmail.com">Email pridebuiltdigital@gmail.com</a> to start.';
+function add(html,me){const d=document.createElement('div');d.className='msg'+(me?' me':'');d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+let greeted=false;
+btn.onclick=()=>{chat.classList.toggle('open');btn.setAttribute('aria-expanded',chat.classList.contains('open'));if(!greeted){greeted=true;add("Hi — I'm a <b>demo AI assistant</b> for Pride Built Digital, not a human. I only answer from verified Pride facts: websites, pricing, and how to start. What would you like to know?")}};
+function answer(q){q=q.toLowerCase();
+if(q.includes('499')||q.includes('founding'))return 'The founding website is <b>$499 for the first 3 clients</b> (regular $750), and you own your site.'+emailCTA;
+if(q.includes('website')||q.includes('site')||q.includes('cost')||q.includes('price')||q.includes('750'))return 'Websites are <b>$750</b> regularly, or <b>$499 founding for the first 3 clients</b>. You own your site.'+emailCTA;
+if(q.includes('agent')||q.includes('chat')||q.includes('299'))return 'The AI Agent setup is <b>$299</b>. It answers common customer questions and helps capture leads while you work — like this demo, it discloses that it is AI.'+emailCTA;
+if(q.includes('estimate')||q.includes('revival')||q.includes('lead'))return '<b>Estimate Revival</b> helps revive old estimates and quiet leads, and it is <b>pay-on-results</b>.'+emailCTA;
+if(q.includes('video'))return '<b>AI Video</b> is priced by project — email us what you have in mind.'+emailCTA;
+if(q.includes('own'))return 'Yes — <b>you own your site</b>. It is your business asset, not held hostage behind a builder subscription.'+emailCTA;
+if(q.includes('where')||q.includes('hudson')||q.includes('located'))return 'Pride Built Digital serves <b>Hudson Valley</b> local businesses and works <b>email-only</b> — no sales calls.'+emailCTA;
+if(q.includes('start')||q.includes('contact')||q.includes('email')||q.includes('how'))return 'Starting is simple and email-only: tell us about your business and what you want customers to do.'+emailCTA;
+return 'I can only answer from verified Pride facts — websites $750 ($499 founding, first 3), AI Agent $299, Estimate Revival pay-on-results, AI Video by project, Hudson Valley, email-only, and you own your site. For anything else:'+emailCTA}
+function ask(q){if(!q.trim())return;add(q.replace(/</g,'&lt;'),true);setTimeout(()=>add(answer(q)),350)}
+document.getElementById('chatForm').onsubmit=e=>{e.preventDefault();const i=document.getElementById('chatInput');ask(i.value);i.value=''};
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>ask(c.dataset.q));
+</script>
 </body>
 </html>
